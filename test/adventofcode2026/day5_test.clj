@@ -20,3 +20,8 @@
       "2" "[bksp]" "0"))
   (testing "Examples"
     (is (= 4268 (part1 "[9] [*9] [/2] [1->9] [oct] [bksp]")))))
+
+
+(deftest part2-test
+  (testing "Examples"
+    (is (= 35332647 (part2 "[9] [*9] [/2] [1->9] [oct] [bksp]")))))

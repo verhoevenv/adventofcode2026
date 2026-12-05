@@ -46,5 +46,26 @@
          (map (fn [fs] ((apply comp fs) "0")))
          (distinct)
          (map parse-long)
-         (apply +))
-    ))
+         (apply +))))
+
+(defn new-result? [result already-found]
+  (and
+    (not (contains? already-found result))
+    (<= (count result) 4)))
+
+(defn push-buttons [buttons [to-try found]]
+  (let [head (first to-try)
+        tail (rest to-try)
+        results (map #(% head) buttons)
+        new-results (filter #(new-result? % found) results)]
+    [(apply conj tail new-results) (apply conj found new-results)]))
+
+(defn part2
+  [x]
+  (let [buttons (map parse-button (str/split x #" "))]
+    (loop [to-try '("0")
+           found (set ["0"])]
+      (if (empty? to-try)
+        (apply + (map parse-long found))
+        (let [[next-to-try next-found] (push-buttons buttons [to-try found])]
+          (recur next-to-try next-found))))))
